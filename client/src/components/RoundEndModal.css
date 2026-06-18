@@ -1,0 +1,50 @@
+.round-end-modal {
+  background: #0a1f44;
+  border: 4px solid #c9a227;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.round-end-modal h2 {
+  color: #ffd700;
+  margin: 0 0 1rem;
+}
+
+.round-scores {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.round-scores th,
+.round-scores td {
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.round-scores th {
+  color: #c9a227;
+}
+
+.round-end-note {
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+.continue-btn {
+  background: #1e4d8c;
+  color: #fff;
+  border: 2px solid #c9a227;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.continue-btn:hover {
+  background: #2a6cb8;
+}

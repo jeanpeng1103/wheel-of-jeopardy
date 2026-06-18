@@ -1,0 +1,66 @@
+.scoreboard {
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid #c9a227;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.scoreboard-meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.round-badge,
+.spins-badge {
+  background: #c9a227;
+  color: #0a1f44;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.scoreboard-players {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.scoreboard-player {
+  background: rgba(30, 77, 140, 0.6);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 120px;
+}
+
+.scoreboard-player.active {
+  border-color: #ffd700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+.player-name {
+  font-weight: 700;
+  color: #ffd700;
+}
+
+.player-score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.player-tokens {
+  font-size: 0.85rem;
+  color: #86efac;
+}
+
+.player-total {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}

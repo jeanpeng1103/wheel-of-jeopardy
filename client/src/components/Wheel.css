@@ -1,0 +1,58 @@
+.wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wheel-pointer {
+  color: #c9a227;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: -0.5rem;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.wheel {
+  width: 280px;
+  height: 280px;
+  transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wheel.spinning {
+  transition: transform 2.2s cubic-bezier(0.15, 0.85, 0.2, 1);
+}
+
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+}
+
+.spin-button {
+  background: linear-gradient(180deg, #e8c547 0%, #c9a227 100%);
+  color: #0a1f44;
+  border: 3px solid #fff;
+  border-radius: 50px;
+  padding: 0.75rem 2.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.spin-button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.spin-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .wheel { width: 220px; height: 220px; }
+}

@@ -1,0 +1,45 @@
+.token-prompt {
+  background: #0a1f44;
+  border: 4px solid #15803d;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+}
+
+.token-prompt p {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0 0 1.5rem;
+}
+
+.token-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-yes {
+  background: #15803d;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-no {
+  background: #b91c1c;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-yes:hover { background: #16a34a; }
+.btn-no:hover { background: #dc2626; }

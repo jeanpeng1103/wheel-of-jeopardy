@@ -1,0 +1,57 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.question-modal {
+  background: linear-gradient(180deg, #1e4d8c 0%, #0a1f44 100%);
+  border: 4px solid #c9a227;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.question-points {
+  color: #ffd700;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.question-prompt {
+  color: #fff;
+  font-size: 1.35rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.4;
+}
+
+.question-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.question-option {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #2a6cb8;
+  color: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.question-option:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #c9a227;
+}

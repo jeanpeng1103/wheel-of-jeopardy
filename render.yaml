@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: wheel-of-jeopardy
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: woj-data
+      mountPath: /app/data
+      sizeGB: 1

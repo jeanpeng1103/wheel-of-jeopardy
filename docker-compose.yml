@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    volumes:
+      - woj-data:/app/data
+
+volumes:
+  woj-data:

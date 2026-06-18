@@ -1,0 +1,53 @@
+.game-over-modal {
+  background: #0a1f44;
+  border: 4px solid #c9a227;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+.game-over-modal h2 {
+  color: #ffd700;
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+.winner-text {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.final-scores {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.final-scores th,
+.final-scores td {
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.final-scores th {
+  color: #c9a227;
+}
+
+.new-game-btn {
+  background: linear-gradient(180deg, #e8c547 0%, #c9a227 100%);
+  color: #0a1f44;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.new-game-btn:hover {
+  transform: scale(1.03);
+}

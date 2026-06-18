@@ -1,0 +1,158 @@
+.admin-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: 100vh;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.admin-header h1 {
+  color: #ffd700;
+  margin: 0;
+}
+
+.admin-header button {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #2a6cb8;
+  background: transparent;
+  color: #fff;
+}
+
+.seed-btn {
+  border-color: #c9a227 !important;
+  color: #c9a227 !important;
+}
+
+.admin-message { color: #86efac; }
+.admin-error { color: #f87171; }
+
+.admin-section {
+  background: rgba(10, 31, 68, 0.8);
+  border: 2px solid #2a6cb8;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-section h2 {
+  color: #c9a227;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.admin-row input {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #2a6cb8;
+  background: #061530;
+  color: #fff;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.admin-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-list li span { flex: 1; }
+
+.question-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.question-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.question-form input,
+.question-form select,
+.question-form textarea {
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #2a6cb8;
+  background: #061530;
+  color: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-section button {
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #2a6cb8;
+  background: #1e4d8c;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-section button:hover {
+  background: #2a6cb8;
+}
+
+.questions-table-wrap {
+  overflow-x: auto;
+}
+
+.questions-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.questions-table th,
+.questions-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: left;
+}
+
+.questions-table th {
+  color: #c9a227;
+}
+
+.questions-table td:last-child {
+  white-space: nowrap;
+}
+
+.questions-table td:last-child button {
+  margin-right: 0.25rem;
+}

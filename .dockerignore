@@ -1,0 +1,10 @@
+node_modules
+client/node_modules
+client/dist
+data
+.git
+*.db
+*.db-wal
+*.db-shm
+.env
+.cursor
