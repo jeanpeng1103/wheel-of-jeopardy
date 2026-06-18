@@ -116,6 +116,8 @@ wheel-of-jeopardy/
 
 ## Production
 
+See **[DEPLOY.md](DEPLOY.md)** for permanent hosting on Render or Railway.
+
 ```bash
 npm run build
 NODE_ENV=production npm start
