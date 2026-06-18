@@ -124,3 +124,6 @@ NODE_ENV=production npm start
 ```
 
 Serves the app at http://localhost:3001
+=======
+# wheel-of-jeopardy
+>>>>>>> 853a3a94a8ec76bc199664bb581ecf95a4aa13ed
