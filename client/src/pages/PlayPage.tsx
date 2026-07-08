@@ -8,7 +8,6 @@ import { RoundEndModal } from '../components/RoundEndModal';
 import { Scoreboard } from '../components/Scoreboard';
 import { TokenPrompt } from '../components/TokenPrompt';
 import { Wheel } from '../components/Wheel';
-import { getEffectivePoints } from '../game/scoring';
 import { useGameEngine } from '../hooks/useGameEngine';
 import type { ApiCategory, ApiQuestion } from '../game/types';
 import './PlayPage.css';
@@ -37,16 +36,15 @@ export function PlayPage() {
   }, [startGame, navigate]);
 
   if (!state) {
-    return <div className="play-loading">Loading game…</div>;
+    return <div className="loading">Initializing game engine...</div>;
   }
 
-  const activeQuestion =
-    state.phase === 'show_question' && state.activeCell
-      ? state.board[state.activeCell.categoryIndex][state.activeCell.rowIndex].question
-      : null;
-
-  const activePoints =
-    activeQuestion ? getEffectivePoints(activeQuestion.basePointValue, state.round) : 0;
+  // Safely look up targeted cell details for modals
+  const activeCell = state.activeCell
+    ? state.board[state.activeCell.categoryIndex]?.[state.activeCell.rowIndex]
+    : undefined;
+  const activeQuestion = activeCell?.question;
+  const activePoints = activeQuestion ? activeQuestion.basePointValue * (state.round === 2 ? 2 : 1) : 0;
 
   const canSpin = state.phase === 'ready_to_spin' && state.spinsRemaining > 0;
 
@@ -89,7 +87,7 @@ export function PlayPage() {
       )}
 
       {state.phase === 'round_end' && (
-        <RoundEndModal players={state.players} round={1} onContinue={continueRound} />
+        <RoundEndModal players={state.players} round={state.round} onContinue={continueRound} />
       )}
 
       {state.phase === 'game_over' && (

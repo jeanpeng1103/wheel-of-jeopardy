@@ -1,6 +1,6 @@
 import type { ApiCategory, ApiQuestion, BoardCell, GameState, Player } from './types';
 import { MAX_SPINS_PER_ROUND, POINT_VALUES } from './types';
-import { buildWheelSectors } from './wheel';
+import { buildWheelSectors } from './wheel.js';
 
 export function createPlayer(name: string): Player {
   return {
