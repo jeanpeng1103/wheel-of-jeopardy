@@ -1,6 +1,10 @@
 import type { GameState } from '../game/types';
-import { getEffectivePoints } from '../game/scoring';
 import './Board.css';
+
+// Presentational helper to compute point text values based on the active round
+function getEffectivePoints(basePointValue: number, round: number): number {
+  return basePointValue * (round === 2 ? 2 : 1);
+}
 
 interface BoardProps {
   state: GameState;

@@ -1,87 +1,138 @@
-import { useCallback, useReducer } from 'react';
+import { useCallback, useState } from 'react';
 import type { ApiCategory, ApiQuestion, GameState } from '../game/types';
-import {
-  answerQuestion,
-  continueAfterRoundEnd,
-  respondToTokenPrompt,
-  selectCategory,
-  selectQuestion,
-  spinWheel,
-} from '../game/engine';
-import { initGame } from '../game/scoring';
-import { pickRandomSectorIndex } from '../game/wheel';
-
-type Action =
-  | { type: 'INIT'; playerNames: string[]; categories: ApiCategory[]; questions: ApiQuestion[] }
-  | { type: 'SPIN' }
-  | { type: 'SPIN_COMPLETE'; sectorIndex: number }
-  | { type: 'SELECT_CATEGORY'; categoryIndex: number }
-  | { type: 'SELECT_QUESTION'; categoryIndex: number; rowIndex: number }
-  | { type: 'ANSWER'; selectedOption: number }
-  | { type: 'TOKEN_RESPONSE'; useToken: boolean }
-  | { type: 'CONTINUE_ROUND' };
-
-function reducer(state: GameState | null, action: Action): GameState | null {
-  if (action.type === 'INIT') {
-    return initGame(action.playerNames, action.categories, action.questions);
-  }
-  if (!state) return null;
-
-  switch (action.type) {
-    case 'SPIN':
-      return { ...state, phase: 'spinning' };
-    case 'SPIN_COMPLETE':
-      return spinWheel(state, action.sectorIndex);
-    case 'SELECT_CATEGORY':
-      return selectCategory(state, action.categoryIndex);
-    case 'SELECT_QUESTION':
-      return selectQuestion(state, action.categoryIndex, action.rowIndex);
-    case 'ANSWER':
-      return answerQuestion(state, action.selectedOption);
-    case 'TOKEN_RESPONSE':
-      return respondToTokenPrompt(state, action.useToken);
-    case 'CONTINUE_ROUND':
-      return continueAfterRoundEnd(state);
-    default:
-      return state;
-  }
-}
 
 export function useGameEngine() {
-  const [state, dispatch] = useReducer(reducer, null);
+  const [state, setState] = useState<GameState | null>(null);
 
+  // 1. Initializer: Setup game room context on the backend
   const startGame = useCallback(
-    (playerNames: string[], categories: ApiCategory[], questions: ApiQuestion[]) => {
-      dispatch({ type: 'INIT', playerNames, categories, questions });
+    async (playerNames: string[], _categories?: ApiCategory[], _questions?: ApiQuestion[]) => {
+      try {
+        const res = await fetch('/api/game/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ playerNames }),
+        });
+        if (!res.ok) throw new Error('Failed to start game session');
+        const data = await res.json();
+        setState(data);
+      } catch (err) {
+        console.error('[FRONTEND ERROR] Game initialization failed:', err);
+      }
     },
-    [],
+    []
   );
 
-  const spin = useCallback(() => {
-    if (!state || state.phase !== 'ready_to_spin') return;
-    dispatch({ type: 'SPIN' });
-    const sectorIndex = pickRandomSectorIndex(state.wheelSectors);
-    setTimeout(() => dispatch({ type: 'SPIN_COMPLETE', sectorIndex }), 2200);
-  }, [state]);
+  // 2. Action: Spin Wheel (with frontend CSS rotation delay match)
+// client/src/hooks/useGameEngine.ts
 
-  const pickCategory = useCallback((categoryIndex: number) => {
-    dispatch({ type: 'SELECT_CATEGORY', categoryIndex });
+const spin = useCallback(async () => {
+  if (!state || state.phase !== 'ready_to_spin') return;
+
+  // 1. Instantly trigger the visual CSS wheel spinning class animation locally
+  setState((prev) => (prev ? { ...prev, phase: 'spinning' } : null));
+
+  try {
+    // 2. Fetch the target landing sector from the server right away
+    const res = await fetch('/api/game/spin', { method: 'POST' });
+    if (!res.ok) throw new Error('Spin action rejected by server');
+    const incomingServerState = await res.json();
+
+    // 3. Keep the visual spinning animation active on screen until it finishes rotating.
+    // We update ONLY the target index immediately so the wheel knows which angle to slow down on,
+    // but we wait 2200ms before committing the rest of the game rule changes.
+    setState((prev) => prev ? { 
+      ...prev, 
+      phase: 'spinning',
+      lastSpinIndex: incomingServerState.lastSpinIndex 
+    } : null);
+
+    // 4. Wait exactly 2.2 seconds for the CSS animation transition timeline to finalize
+    setTimeout(() => {
+      setState(incomingServerState);
+    }, 2200);
+
+  } catch (err) {
+    console.error('[FRONTEND ERROR] Spin loop failed:', err);
+    // Rollback to prevent game lock up if network drops
+    setState((prev) => (prev ? { ...prev, phase: 'ready_to_spin' } : null));
+  }
+}, [state]);
+
+  // 3. Action: Select Category Index (Player's / Opponent's Choice)
+  const pickCategory = useCallback(async (categoryIndex: number) => {
+    try {
+      const res = await fetch('/api/game/select-category', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ categoryIndex }),
+      });
+      if (!res.ok) throw new Error('Category selection rejected');
+      const data = await res.json();
+      setState(data);
+    } catch (err) {
+      console.error('[FRONTEND ERROR] Category selection failed:', err);
+    }
   }, []);
 
-  const pickQuestion = useCallback((categoryIndex: number, rowIndex: number) => {
-    dispatch({ type: 'SELECT_QUESTION', categoryIndex, rowIndex });
+  // 4. Action: Activate Matrix Question Coordinates
+  const pickQuestion = useCallback(async (categoryIndex: number, rowIndex: number) => {
+    try {
+      const res = await fetch('/api/game/select-question', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ categoryIndex, rowIndex }),
+      });
+      if (!res.ok) throw new Error('Question coordinate activation rejected');
+      const data = await res.json();
+      setState(data);
+    } catch (err) {
+      console.error('[FRONTEND ERROR] Question selection failed:', err);
+    }
   }, []);
 
-  const submitAnswer = useCallback((selectedOption: number) => {
-    dispatch({ type: 'ANSWER', selectedOption });
+  // 5. Action: Evaluate Option Index Selection
+  const submitAnswer = useCallback(async (selectedOption: number) => {
+    try {
+      const res = await fetch('/api/game/answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selectedOption }),
+      });
+      if (!res.ok) throw new Error('Answer processing failed');
+      const data = await res.json();
+      setState(data);
+    } catch (err) {
+      console.error('[FRONTEND ERROR] Answer verification failed:', err);
+    }
   }, []);
 
-  const respondToken = useCallback((useToken: boolean) => {
-    dispatch({ type: 'TOKEN_RESPONSE', useToken });
+  // 6. Action: Redeem / Decline Free Spin Tokens
+  const respondToken = useCallback(async (useToken: boolean) => {
+    try {
+      const res = await fetch('/api/game/respond-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ useToken }),
+      });
+      if (!res.ok) throw new Error('Token verification failed');
+      const data = await res.json();
+      setState(data);
+    } catch (err) {
+      console.error('[FRONTEND ERROR] Token prompt response failure:', err);
+    }
   }, []);
 
-  const continueRound = useCallback(() => {
-    dispatch({ type: 'CONTINUE_ROUND' });
+  // 7. Action: Advance across structural round boundaries
+  const continueRound = useCallback(async () => {
+    try {
+      const res = await fetch('/api/game/continue-round', { method: 'POST' });
+      if (!res.ok) throw new Error('Round boundary transition failed');
+      const data = await res.json();
+      setState(data);
+    } catch (err) {
+      console.error('[FRONTEND ERROR] Advancement confirmation failed:', err);
+    }
   }, []);
 
   return {

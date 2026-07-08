@@ -1,5 +1,4 @@
 import type { Player } from '../game/types';
-import { determineWinner } from '../game/scoring';
 import './GameOverModal.css';
 
 interface GameOverModalProps {
@@ -8,8 +7,9 @@ interface GameOverModalProps {
 }
 
 export function GameOverModal({ players, onNewGame }: GameOverModalProps) {
-  const winner = determineWinner(players);
+  // Sort descending by total score to find the leading player locally
   const sorted = [...players].sort((a, b) => b.totalScore - a.totalScore);
+  const winner = sorted[0] || { name: 'No one', totalScore: 0 };
 
   return (
     <div className="modal-overlay">
