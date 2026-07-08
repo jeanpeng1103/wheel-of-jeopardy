@@ -5,7 +5,7 @@ import './SetupPage.css';
 
 export function SetupPage() {
   const navigate = useNavigate();
-  const [names, setNames] = useState(['Player 1', 'Player 2']);
+  const [names, setNames] = useState(['Player 1']);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -14,21 +14,21 @@ export function SetupPage() {
   };
 
   const addPlayer = () => {
-    if (names.length < 4) {
+    if (names.length < 3) {
       setNames((prev) => [...prev, `Player ${prev.length + 1}`]);
     }
   };
 
   const removePlayer = () => {
-    if (names.length > 2) {
+    if (names.length > 1) {
       setNames((prev) => prev.slice(0, -1));
     }
   };
 
   const startGame = async () => {
     const validNames = names.map((n) => n.trim()).filter(Boolean);
-    if (validNames.length < 2) {
-      setError('Enter at least 2 player names.');
+    if (validNames.length < 1) {
+      setError('Enter at least 1 player names.');
       return;
     }
 
@@ -74,8 +74,8 @@ export function SetupPage() {
         </div>
 
         <div className="setup-actions">
-          <button onClick={removePlayer} disabled={names.length <= 2}>Remove Player</button>
-          <button onClick={addPlayer} disabled={names.length >= 4}>Add Player</button>
+          <button onClick={removePlayer} disabled={names.length <= 1}>Remove Player</button>
+          <button onClick={addPlayer} disabled={names.length >= 3}>Add Player</button>
         </div>
 
         {error && <p className="setup-error">{error}</p>}
