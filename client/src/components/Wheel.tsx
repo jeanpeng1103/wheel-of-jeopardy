@@ -1,5 +1,5 @@
 import type { WheelSector } from '../game/types';
-import { sectorColor } from '../game/wheel';
+import { sectorColor } from '../../../server/game/wheel';
 import './Wheel.css';
 
 interface WheelProps {
