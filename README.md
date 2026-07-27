@@ -18,7 +18,7 @@ On first run, the server auto-seeds 8 categories with 40 sample questions.
 
 ## How to Play
 
-1. Enter 1-3 player names on the home screen and click **Start Game**.
+1. Enter   player names on the home screen and click **Start Game**.
 2. Six categories are randomly chosen from the question repository.
 3. Players take turns **spinning the wheel** (max **30 spins per round**).
 4. Wheel sectors:
