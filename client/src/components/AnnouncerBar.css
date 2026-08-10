@@ -9,12 +9,35 @@
   gap: 0.5rem;
 }
 
+.announcer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .announcer-label {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: #c9a227;
   font-weight: 700;
+}
+
+.announcer-voice-toggle {
+  background: transparent;
+  border: 1px solid #2a6cb8;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.announcer-voice-toggle:hover {
+  border-color: #c9a227;
+  color: #fff;
 }
 
 .announcer-message {

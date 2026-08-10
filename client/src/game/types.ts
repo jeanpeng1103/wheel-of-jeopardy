@@ -6,6 +6,8 @@ export interface ApiCategory {
   name: string;
 }
 
+export type MediaType = 'image' | 'video';
+
 export interface ApiQuestion {
   id: number;
   category_id: number;
@@ -15,6 +17,8 @@ export interface ApiQuestion {
   option_c: string;
   correct_option: number;
   point_value: number;
+  media_type?: MediaType | null;
+  media_url?: string | null;
 }
 
 export type SectorKind =
@@ -37,6 +41,8 @@ export interface BoardQuestion {
   options: [string, string, string];
   correctOption: number;
   basePointValue: number;
+  mediaType?: MediaType | null;
+  mediaUrl?: string | null;
 }
 
 export interface BoardCell {

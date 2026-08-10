@@ -36,9 +36,21 @@ function initSchema(database: Database.Database) {
       option_c TEXT NOT NULL,
       correct_option INTEGER NOT NULL CHECK(correct_option >= 0 AND correct_option <= 2),
       point_value INTEGER NOT NULL CHECK(point_value IN (200, 400, 600, 800, 1000)),
+      media_type TEXT CHECK(media_type IN ('image', 'video')),
+      media_url TEXT,
       FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
     );
   `);
+
+  const existingColumns = (database.prepare('PRAGMA table_info(questions)').all() as { name: string }[]).map(
+    (c) => c.name,
+  );
+  if (!existingColumns.includes('media_type')) {
+    database.exec("ALTER TABLE questions ADD COLUMN media_type TEXT CHECK(media_type IN ('image', 'video'))");
+  }
+  if (!existingColumns.includes('media_url')) {
+    database.exec('ALTER TABLE questions ADD COLUMN media_url TEXT');
+  }
 }
 
 export interface CategoryRow {
@@ -55,4 +67,6 @@ export interface QuestionRow {
   option_c: string;
   correct_option: number;
   point_value: number;
+  media_type: 'image' | 'video' | null;
+  media_url: string | null;
 }

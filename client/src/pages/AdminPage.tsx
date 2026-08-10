@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, type QuestionWithCategory } from '../api';
-import type { ApiCategory } from '../game/types';
+import type { ApiCategory, MediaType } from '../game/types';
 import './AdminPage.css';
 
 const POINT_OPTIONS = [200, 400, 600, 800, 1000];
+const MAX_MEDIA_SECONDS = 15;
 
 const emptyQuestion = {
   category_id: 0,
@@ -14,7 +15,25 @@ const emptyQuestion = {
   option_c: '',
   correct_option: 0,
   point_value: 200,
+  media_type: null as MediaType | null,
+  media_url: null as string | null,
 };
+
+function readVideoDuration(file: File): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(video.src);
+      resolve(video.duration);
+    };
+    video.onerror = () => {
+      URL.revokeObjectURL(video.src);
+      reject(new Error('Could not read video metadata'));
+    };
+    video.src = URL.createObjectURL(file);
+  });
+}
 
 export function AdminPage() {
   const navigate = useNavigate();
@@ -27,6 +46,7 @@ export function AdminPage() {
   const [editingQuestionId, setEditingQuestionId] = useState<number | null>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [uploadingMedia, setUploadingMedia] = useState(false);
 
   const load = useCallback(async () => {
     const [cats, qs] = await Promise.all([api.getCategories(), api.getQuestions()]);
@@ -89,6 +109,51 @@ export function AdminPage() {
     }
   };
 
+  const handleMediaFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    const mediaType: MediaType | null = file.type.startsWith('image/')
+      ? 'image'
+      : file.type === 'video/mp4'
+        ? 'video'
+        : null;
+    if (!mediaType) {
+      setError('Unsupported file type. Use an image (PNG/JPEG/GIF/WEBP) or an MP4 video.');
+      return;
+    }
+
+    if (mediaType === 'video') {
+      try {
+        const duration = await readVideoDuration(file);
+        if (duration > MAX_MEDIA_SECONDS) {
+          setError(`Video must be ${MAX_MEDIA_SECONDS} seconds or shorter (this one is ${Math.round(duration)}s).`);
+          return;
+        }
+      } catch {
+        setError('Could not verify video length. Please try a different file.');
+        return;
+      }
+    }
+
+    setUploadingMedia(true);
+    setError('');
+    try {
+      const { url } = await api.uploadMedia(file);
+      setQuestionForm((f) => ({ ...f, media_type: mediaType, media_url: url }));
+      showMessage('Media uploaded');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Upload failed');
+    } finally {
+      setUploadingMedia(false);
+    }
+  };
+
+  const handleRemoveMedia = () => {
+    setQuestionForm((f) => ({ ...f, media_type: null, media_url: null }));
+  };
+
   const handleSaveQuestion = async () => {
     if (!questionForm.prompt || !questionForm.option_a || !questionForm.option_b || !questionForm.option_c) {
       setError('Fill in all question fields');
@@ -120,6 +185,8 @@ export function AdminPage() {
       option_c: q.option_c,
       correct_option: q.correct_option,
       point_value: q.point_value,
+      media_type: q.media_type ?? null,
+      media_url: q.media_url ?? null,
     });
   };
 
@@ -218,6 +285,21 @@ export function AdminPage() {
               rows={2}
             />
           </label>
+          <label>
+            Media (optional — image or MP4 video up to {MAX_MEDIA_SECONDS}s)
+            <input type="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4" onChange={handleMediaFileChange} disabled={uploadingMedia} />
+          </label>
+          {uploadingMedia && <p className="admin-message">Uploading…</p>}
+          {questionForm.media_url && (
+            <div className="media-preview">
+              {questionForm.media_type === 'video' ? (
+                <video src={questionForm.media_url} controls muted />
+              ) : (
+                <img src={questionForm.media_url} alt="Question media preview" />
+              )}
+              <button type="button" onClick={handleRemoveMedia}>Remove Media</button>
+            </div>
+          )}
           {(['option_a', 'option_b', 'option_c'] as const).map((key, i) => (
             <label key={key}>
               Option {String.fromCharCode(65 + i)}
@@ -274,7 +356,10 @@ export function AdminPage() {
                 <tr key={q.id}>
                   <td>{q.category_name ?? categories.find((c) => c.id === q.category_id)?.name}</td>
                   <td>{q.point_value}</td>
-                  <td>{q.prompt}</td>
+                  <td>
+                    {q.media_type === 'video' ? '🎬 ' : q.media_type === 'image' ? '🖼️ ' : ''}
+                    {q.prompt}
+                  </td>
                   <td>
                     <button onClick={() => handleEditQuestion(q)}>Edit</button>
                     <button onClick={() => handleDeleteQuestion(q.id)}>Delete</button>

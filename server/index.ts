@@ -6,6 +6,7 @@ import { getDb } from './db.js';
 import { seedDatabase } from './seed.js';
 import categoriesRouter from './routes/categories.js';
 import questionsRouter from './routes/questions.js';
+import mediaRouter, { UPLOAD_DIR } from './routes/media.js';
 
 // Stateful game engine functions imported from your migrated modules
 import { initGame } from './game/scoring.js';
@@ -48,6 +49,8 @@ app.use((req, res, next) => {
 // Admin CRUD Routers
 app.use('/api/categories', categoriesRouter);
 app.use('/api/questions', questionsRouter);
+app.use('/api/media', mediaRouter);
+app.use('/uploads', express.static(UPLOAD_DIR));
 
 // ==========================================
 // STATEFUL GAME ENGINE ENDPOINTS
@@ -77,11 +80,15 @@ app.post('/api/game/start', (req, res) => {
     option_b: q.option_b,
     option_c: q.option_c,
     correct_option: q.correct_option,
+    media_type: q.media_type,
+    media_url: q.media_url,
 
     // Add structural camelCase properties for components and QuestionModal
     basePointValue: q.point_value,
     correctOption: q.correct_option,
-    options: [q.option_a, q.option_b, q.option_c] as [string, string, string] // <-- Restores text answers
+    options: [q.option_a, q.option_b, q.option_c] as [string, string, string], // <-- Restores text answers
+    mediaType: q.media_type,
+    mediaUrl: q.media_url,
   }));
 
   // 3. Pass complete structures to engine

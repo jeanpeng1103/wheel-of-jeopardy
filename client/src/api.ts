@@ -32,6 +32,17 @@ export const api = {
   deleteQuestion: (id: number) => request<void>(`/questions/${id}`, { method: 'DELETE' }),
 
   seed: () => request<{ message: string; categories: number; questions: number }>('/seed', { method: 'POST' }),
+
+  uploadMedia: async (file: File): Promise<{ url: string }> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${BASE}/media/upload`, { method: 'POST', body: formData });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: res.statusText }));
+      throw new Error(err.error || 'Upload failed');
+    }
+    return res.json();
+  },
 };
 
 export type QuestionWithCategory = ApiQuestion & { category_name?: string };

@@ -43,6 +43,8 @@ export function buildBoard(categories: ApiCategory[], questions: ApiQuestion[]):
           options: [match.option_a, match.option_b, match.option_c] as [string, string, string],
           correctOption: match.correct_option,
           basePointValue: match.point_value,
+          mediaType: match.media_type,
+          mediaUrl: match.media_url,
         },
       };
     });
