@@ -31,10 +31,12 @@ export function pickRandomSectorIndex(sectors: WheelSector[]): number {
   return Math.floor(Math.random() * sectors.length);
 }
 
-export function sectorColor(kind: WheelSector['kind']): string {
+const CATEGORY_PALETTE = ['#1e4d8c', '#0e7490', '#4c1d95', '#155e75', '#3730a3', '#6d28d9', '#701a75', '#1d4ed8'];
+
+export function sectorColor(kind: WheelSector['kind'], categoryIndex?: number): string {
   switch (kind) {
     case 'category':
-      return '#1e4d8c';
+      return CATEGORY_PALETTE[(categoryIndex ?? 0) % CATEGORY_PALETTE.length];
     case 'lose_turn':
     case 'bankrupt':
       return '#b91c1c';

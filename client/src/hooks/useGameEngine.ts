@@ -47,10 +47,11 @@ const spin = useCallback(async () => {
       lastSpinIndex: incomingServerState.lastSpinIndex 
     } : null);
 
-    // 4. Wait exactly 2.2 seconds for the CSS animation transition timeline to finalize
+    // 4. Wait exactly 3.2 seconds for the CSS animation transition timeline to finalize
+    // (must match the `.wheel.spinning` transition duration in Wheel.css)
     setTimeout(() => {
       setState(incomingServerState);
-    }, 2200);
+    }, 3200);
 
   } catch (err) {
     console.error('[FRONTEND ERROR] Spin loop failed:', err);

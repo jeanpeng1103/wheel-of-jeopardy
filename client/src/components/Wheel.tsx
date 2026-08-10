@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type TransitionEvent } from 'react';
 import type { WheelSector } from '../game/types';
 import { sectorColor } from '../../../server/game/wheel';
 import './Wheel.css';
@@ -29,6 +30,20 @@ function wrapLabel(label: string): string[] {
 }
 
 export function Wheel({ sectors, spinning, lastSpinIndex, onSpin, canSpin }: WheelProps) {
+  const [landed, setLanded] = useState(false);
+  const wasSpinning = useRef(false);
+
+  useEffect(() => {
+    if (spinning) wasSpinning.current = true;
+  }, [spinning]);
+
+  const handleTransitionEnd = (e: TransitionEvent<HTMLDivElement>) => {
+    if (e.propertyName !== 'transform' || !wasSpinning.current) return;
+    wasSpinning.current = false;
+    setLanded(true);
+    window.setTimeout(() => setLanded(false), 700);
+  };
+
   const sliceAngle = 360 / sectors.length;
   const rotation = spinning && lastSpinIndex !== undefined
     ? 1440 + (sectors.length - lastSpinIndex) * sliceAngle - sliceAngle / 2
@@ -41,7 +56,7 @@ export function Wheel({ sectors, spinning, lastSpinIndex, onSpin, canSpin }: Whe
   const bulbRadius = 92;
 
   return (
-    <div className="wheel-container">
+    <div className={`wheel-container ${landed ? 'landed' : ''}`}>
       <div className="wheel-stage" aria-hidden="true" />
 
       <svg className="wheel-pointer" viewBox="0 0 44 54" width="40" height="49">
@@ -65,6 +80,7 @@ export function Wheel({ sectors, spinning, lastSpinIndex, onSpin, canSpin }: Whe
       <div
         className={`wheel ${spinning ? 'spinning' : ''}`}
         style={{ transform: `rotate(${rotation}deg)` }}
+        onTransitionEnd={handleTransitionEnd}
       >
         <svg viewBox="0 0 200 200" className="wheel-svg">
           <defs>
@@ -134,7 +150,7 @@ export function Wheel({ sectors, spinning, lastSpinIndex, onSpin, canSpin }: Whe
               <g key={i}>
                 <path
                   d={`M 100 100 L ${x1} ${y1} A ${wedgeR} ${wedgeR} 0 ${largeArc} 1 ${x2} ${y2} Z`}
-                  fill={sectorColor(sector.kind)}
+                  fill={sectorColor(sector.kind, sector.categoryIndex)}
                   stroke="#0a1f44"
                   strokeWidth="1.25"
                 />
