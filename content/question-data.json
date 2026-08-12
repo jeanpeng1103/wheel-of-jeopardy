@@ -64,8 +64,8 @@
         "option_c": "John Adams",
         "correct_option": 1,
         "point_value": 200,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500178930-702607629.jpg"
       },
       {
         "prompt": "In what year did World War II end?",
@@ -74,8 +74,8 @@
         "option_c": "1947",
         "correct_option": 1,
         "point_value": 400,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500241317-872073047.jpeg"
       },
       {
         "prompt": "The Great Wall is located in which country?",
@@ -84,8 +84,8 @@
         "option_c": "Korea",
         "correct_option": 1,
         "point_value": 600,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499840543-109164711.jpeg"
       },
       {
         "prompt": "Who discovered penicillin?",
@@ -119,8 +119,8 @@
         "option_c": "Berlin",
         "correct_option": 1,
         "point_value": 200,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499815158-649159852.jpeg"
       },
       {
         "prompt": "Which is the largest ocean on Earth?",
@@ -129,8 +129,8 @@
         "option_c": "Pacific",
         "correct_option": 2,
         "point_value": 400,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499825903-289491574.jpeg"
       },
       {
         "prompt": "What is the longest river in the world?",
@@ -139,8 +139,8 @@
         "option_c": "Mississippi",
         "correct_option": 1,
         "point_value": 600,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500135886-612230246.jpeg"
       },
       {
         "prompt": "Mount Everest is located in which mountain range?",
@@ -149,8 +149,8 @@
         "option_c": "Himalayas",
         "correct_option": 2,
         "point_value": 800,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499879697-178283272.jpg"
       },
       {
         "prompt": "Which country has the largest land area?",
@@ -174,8 +174,8 @@
         "option_c": "Jane Austen",
         "correct_option": 1,
         "point_value": 200,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499924370-715074003.jpg"
       },
       {
         "prompt": "In \"The Hobbit\", what is the protagonist's name?",
@@ -184,8 +184,8 @@
         "option_c": "Gandalf",
         "correct_option": 1,
         "point_value": 400,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499993779-630853323.jpg"
       },
       {
         "prompt": "Who wrote \"1984\"?",
@@ -414,8 +414,8 @@
         "option_c": "Cubism",
         "correct_option": 1,
         "point_value": 600,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500083828-835633125.jpeg"
       },
       {
         "prompt": "The Sistine Chapel ceiling was painted by whom?",
@@ -424,8 +424,8 @@
         "option_c": "Donatello",
         "correct_option": 1,
         "point_value": 800,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786499798545-726293380.jpg"
       },
       {
         "prompt": "Which country is Frida Kahlo from?",
@@ -434,8 +434,8 @@
         "option_c": "Argentina",
         "correct_option": 1,
         "point_value": 1000,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500039932-763535956.jpg"
       }
     ]
   }
