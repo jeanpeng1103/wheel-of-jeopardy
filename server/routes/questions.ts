@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getDb, QuestionRow } from '../db.js';
+import { exportContentData } from '../contentSync.js';
 
 const router = Router();
 const VALID_POINTS = [200, 400, 600, 800, 1000];
@@ -64,6 +65,7 @@ router.post('/', (req, res) => {
     `)
     .run(category_id, prompt, option_a, option_b, option_c, correct_option, point_value, media_type ?? null, media_url ?? null);
 
+  exportContentData();
   res.status(201).json({ id: result.lastInsertRowid, ...req.body });
 });
 
@@ -102,6 +104,7 @@ router.put('/:id', (req, res) => {
     res.status(404).json({ error: 'Question not found' });
     return;
   }
+  exportContentData();
   res.json({ id, ...req.body });
 });
 
@@ -113,6 +116,7 @@ router.delete('/:id', (req, res) => {
     res.status(404).json({ error: 'Question not found' });
     return;
   }
+  exportContentData();
   res.status(204).send();
 });
 

@@ -35,6 +35,12 @@ On first run, the server auto-seeds 8 categories with 40 sample questions.
 
 Teachers can manage questions at **http://localhost:5173/admin** or via the REST API below.
 
+Every admin edit (and every uploaded image/video, saved under `uploads/`) is automatically
+mirrored to `content/question-data.json` — both are tracked in git, unlike the local
+`data/woj.db` SQLite file. So to share new content: edit on your machine, then
+`git add -A && git commit && git push`. Anyone who then `git pull`s and runs `npm run dev`
+will have their local database rebuilt from that same file on startup, uploaded media included.
+
 ### Categories
 
 | Method | Endpoint | Body | Description |

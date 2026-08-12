@@ -1,0 +1,442 @@
+[
+  {
+    "name": "Science",
+    "questions": [
+      {
+        "prompt": "What is the chemical symbol for gold?",
+        "option_a": "Go",
+        "option_b": "Au",
+        "option_c": "Ag",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "How many planets are in our solar system?",
+        "option_a": "7",
+        "option_b": "8",
+        "option_c": "9",
+        "correct_option": 1,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What gas do plants absorb from the atmosphere?",
+        "option_a": "Oxygen",
+        "option_b": "Nitrogen",
+        "option_c": "Carbon dioxide",
+        "correct_option": 2,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What is the speed of light approximately?",
+        "option_a": "300,000 km/s",
+        "option_b": "150,000 km/s",
+        "option_c": "30,000 km/s",
+        "correct_option": 0,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What particle carries a positive charge in an atom nucleus?",
+        "option_a": "Electron",
+        "option_b": "Neutron",
+        "option_c": "Proton",
+        "correct_option": 2,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "History",
+    "questions": [
+      {
+        "prompt": "Who was the first President of the United States?",
+        "option_a": "Thomas Jefferson",
+        "option_b": "George Washington",
+        "option_c": "John Adams",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "In what year did World War II end?",
+        "option_a": "1943",
+        "option_b": "1945",
+        "option_c": "1947",
+        "correct_option": 1,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "The Great Wall is located in which country?",
+        "option_a": "Japan",
+        "option_b": "China",
+        "option_c": "Korea",
+        "correct_option": 1,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Who discovered penicillin?",
+        "option_a": "Alexander Fleming",
+        "option_b": "Marie Curie",
+        "option_c": "Louis Pasteur",
+        "correct_option": 0,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "The Renaissance began in which country?",
+        "option_a": "France",
+        "option_b": "England",
+        "option_c": "Italy",
+        "correct_option": 2,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "Geography",
+    "questions": [
+      {
+        "prompt": "What is the capital of France?",
+        "option_a": "London",
+        "option_b": "Paris",
+        "option_c": "Berlin",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which is the largest ocean on Earth?",
+        "option_a": "Atlantic",
+        "option_b": "Indian",
+        "option_c": "Pacific",
+        "correct_option": 2,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What is the longest river in the world?",
+        "option_a": "Amazon",
+        "option_b": "Nile",
+        "option_c": "Mississippi",
+        "correct_option": 1,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Mount Everest is located in which mountain range?",
+        "option_a": "Alps",
+        "option_b": "Andes",
+        "option_c": "Himalayas",
+        "correct_option": 2,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which country has the largest land area?",
+        "option_a": "Canada",
+        "option_b": "China",
+        "option_c": "Russia",
+        "correct_option": 2,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "Literature",
+    "questions": [
+      {
+        "prompt": "Who wrote \"Romeo and Juliet\"?",
+        "option_a": "Charles Dickens",
+        "option_b": "William Shakespeare",
+        "option_c": "Jane Austen",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "In \"The Hobbit\", what is the protagonist's name?",
+        "option_a": "Frodo",
+        "option_b": "Bilbo",
+        "option_c": "Gandalf",
+        "correct_option": 1,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Who wrote \"1984\"?",
+        "option_a": "George Orwell",
+        "option_b": "Aldous Huxley",
+        "option_c": "Ray Bradbury",
+        "correct_option": 0,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "\"To be or not to be\" is from which play?",
+        "option_a": "Macbeth",
+        "option_b": "Hamlet",
+        "option_c": "Othello",
+        "correct_option": 1,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Who wrote \"Pride and Prejudice\"?",
+        "option_a": "Emily Brontë",
+        "option_b": "Jane Austen",
+        "option_c": "Charlotte Brontë",
+        "correct_option": 1,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "Sports",
+    "questions": [
+      {
+        "prompt": "How many players are on a basketball team on court?",
+        "option_a": "4",
+        "option_b": "5",
+        "option_c": "6",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which country won the 2018 FIFA World Cup?",
+        "option_a": "Brazil",
+        "option_b": "Germany",
+        "option_c": "France",
+        "correct_option": 2,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "In tennis, what is a score of zero called?",
+        "option_a": "Nil",
+        "option_b": "Love",
+        "option_c": "Zero",
+        "correct_option": 1,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "The Olympics are held every how many years?",
+        "option_a": "2",
+        "option_b": "3",
+        "option_c": "4",
+        "correct_option": 2,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which sport uses a puck?",
+        "option_a": "Soccer",
+        "option_b": "Hockey",
+        "option_c": "Cricket",
+        "correct_option": 1,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "Pop Culture",
+    "questions": [
+      {
+        "prompt": "What movie features the character Iron Man?",
+        "option_a": "DC Universe",
+        "option_b": "Marvel Universe",
+        "option_c": "Star Wars",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Who is known as the \"King of Pop\"?",
+        "option_a": "Elvis Presley",
+        "option_b": "Michael Jackson",
+        "option_c": "Prince",
+        "correct_option": 1,
+        "point_value": 400,
+        "media_type": "video",
+        "media_url": "/uploads/1786413390680-946743307.mp4"
+      },
+      {
+        "prompt": "What streaming service created \"Stranger Things\"?",
+        "option_a": "Hulu",
+        "option_b": "Netflix",
+        "option_c": "Disney+",
+        "correct_option": 1,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which band sang \"Bohemian Rhapsody\"?",
+        "option_a": "The Beatles",
+        "option_b": "Queen",
+        "option_c": "Led Zeppelin",
+        "correct_option": 1,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What year did the first iPhone release?",
+        "option_a": "2005",
+        "option_b": "2007",
+        "option_c": "2009",
+        "correct_option": 1,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "Math",
+    "questions": [
+      {
+        "prompt": "What is 15 × 4?",
+        "option_a": "50",
+        "option_b": "60",
+        "option_c": "70",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What is the value of π rounded to two decimals?",
+        "option_a": "3.12",
+        "option_b": "3.14",
+        "option_c": "3.16",
+        "correct_option": 1,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "How many degrees are in a triangle?",
+        "option_a": "180",
+        "option_b": "360",
+        "option_c": "90",
+        "correct_option": 0,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What is the square root of 144?",
+        "option_a": "10",
+        "option_b": "11",
+        "option_c": "12",
+        "correct_option": 2,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "What is 2 to the power of 10?",
+        "option_a": "512",
+        "option_b": "1024",
+        "option_c": "2048",
+        "correct_option": 1,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  },
+  {
+    "name": "Art",
+    "questions": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "option_a": "Van Gogh",
+        "option_b": "Leonardo da Vinci",
+        "option_c": "Picasso",
+        "correct_option": 1,
+        "point_value": 200,
+        "media_type": "image",
+        "media_url": "/uploads/1786386548594-526966448.jpg"
+      },
+      {
+        "prompt": "What color do you get mixing red and blue?",
+        "option_a": "Green",
+        "option_b": "Purple",
+        "option_c": "Orange",
+        "correct_option": 1,
+        "point_value": 400,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which art movement is Salvador Dalí associated with?",
+        "option_a": "Impressionism",
+        "option_b": "Surrealism",
+        "option_c": "Cubism",
+        "correct_option": 1,
+        "point_value": 600,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "The Sistine Chapel ceiling was painted by whom?",
+        "option_a": "Raphael",
+        "option_b": "Michelangelo",
+        "option_c": "Donatello",
+        "correct_option": 1,
+        "point_value": 800,
+        "media_type": null,
+        "media_url": null
+      },
+      {
+        "prompt": "Which country is Frida Kahlo from?",
+        "option_a": "Spain",
+        "option_b": "Mexico",
+        "option_c": "Argentina",
+        "correct_option": 1,
+        "point_value": 1000,
+        "media_type": null,
+        "media_url": null
+      }
+    ]
+  }
+]

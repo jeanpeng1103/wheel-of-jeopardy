@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDb } from './db.js';
 import { seedDatabase } from './seed.js';
+import { exportContentData, importContentData } from './contentSync.js';
 import categoriesRouter from './routes/categories.js';
 import questionsRouter from './routes/questions.js';
 import mediaRouter, { UPLOAD_DIR } from './routes/media.js';
@@ -155,6 +156,7 @@ app.post('/api/game/continue-round', (req, res) => {
 // ==========================================
 app.post('/api/seed', (_req, res) => {
   const result = seedDatabase();
+  exportContentData();
   res.json({ message: 'Database seeded', ...result });
 });
 
@@ -162,11 +164,21 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', matchRunning: !!gameState });
 });
 
+// Load whatever question/category data is tracked in git
+// (content/question-data.json) so a fresh `git pull` + `npm run dev` picks up
+// teammates' edits, including images they uploaded and pushed. Falls back to
+// the hardcoded sample set only if that file doesn't exist yet.
 const db = getDb();
-const count = db.prepare('SELECT COUNT(*) as c FROM categories').get() as { c: number };
-if (count.c === 0) {
-  seedDatabase();
-  console.log('Seeded database with initial records.');
+const loadedFromContentFile = importContentData();
+if (!loadedFromContentFile) {
+  const count = db.prepare('SELECT COUNT(*) as c FROM categories').get() as { c: number };
+  if (count.c === 0) {
+    seedDatabase();
+    exportContentData();
+    console.log('Seeded database with initial records and wrote content/question-data.json.');
+  }
+} else {
+  console.log('Loaded question data from content/question-data.json.');
 }
 
 // ==========================================

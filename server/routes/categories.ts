@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getDb, CategoryRow } from '../db.js';
+import { exportContentData } from '../contentSync.js';
 
 const router = Router();
 
@@ -19,6 +20,7 @@ router.post('/', (req, res) => {
   try {
     const db = getDb();
     const result = db.prepare('INSERT INTO categories (name) VALUES (?)').run(name.trim());
+    exportContentData();
     res.status(201).json({ id: result.lastInsertRowid, name: name.trim() });
   } catch {
     res.status(409).json({ error: 'Category name already exists' });
@@ -40,6 +42,7 @@ router.put('/:id', (req, res) => {
       res.status(404).json({ error: 'Category not found' });
       return;
     }
+    exportContentData();
     res.json({ id, name: name.trim() });
   } catch {
     res.status(409).json({ error: 'Category name already exists' });
@@ -54,6 +57,7 @@ router.delete('/:id', (req, res) => {
     res.status(404).json({ error: 'Category not found' });
     return;
   }
+  exportContentData();
   res.status(204).send();
 });
 
