@@ -7,7 +7,6 @@ interface AnnouncerBarProps {
 
 const VOICE_PREF_KEY = 'woj-voice-enabled';
 
-// Deep, dramatic-leaning system voices, checked in priority order — no cloned/celebrity voices.
 const PREFERRED_VOICE_NAMES = ['Daniel', 'Fred', 'Alex', 'Microsoft David', 'Google UK English Male'];
 
 function pickAnnouncerVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
