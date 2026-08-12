@@ -211,7 +211,7 @@ export function Wheel({ sectors, spinning, lastSpinIndex, onSpin, canSpin }: Whe
       </div>
 
       <button className="spin-button" onClick={onSpin} disabled={!canSpin || spinning}>
-        {spinning ? 'Spinning…' : 'Spin'}
+        {spinning ? 'Spinning…' : canSpin ? 'Spin' : 'No spins left'}
       </button>
     </div>
   );

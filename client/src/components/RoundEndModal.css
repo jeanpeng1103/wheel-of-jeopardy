@@ -35,6 +35,14 @@
   margin-bottom: 1.5rem;
 }
 
+.round-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
 .continue-btn {
   background: #1e4d8c;
   color: #fff;
@@ -47,4 +55,19 @@
 
 .continue-btn:hover {
   background: #2a6cb8;
+}
+
+.round-end-modal .exit-btn {
+  background: transparent;
+  border: 1px solid #2a6cb8;
+  color: #94a3b8;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.round-end-modal .exit-btn:hover {
+  border-color: #c9a227;
+  color: #fff;
 }

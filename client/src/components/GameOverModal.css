@@ -37,6 +37,14 @@
   color: #c9a227;
 }
 
+.game-over-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
 .new-game-btn {
   background: linear-gradient(180deg, #e8c547 0%, #c9a227 100%);
   color: #0a1f44;
@@ -50,4 +58,19 @@
 
 .new-game-btn:hover {
   transform: scale(1.03);
+}
+
+.game-over-modal .exit-btn {
+  background: transparent;
+  border: 1px solid #2a6cb8;
+  color: #94a3b8;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-over-modal .exit-btn:hover {
+  border-color: #c9a227;
+  color: #fff;
 }

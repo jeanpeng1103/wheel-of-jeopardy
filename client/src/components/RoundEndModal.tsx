@@ -5,9 +5,10 @@ interface RoundEndModalProps {
   players: Player[];
   round: number;
   onContinue: () => void;
+  onExit: () => void;
 }
 
-export function RoundEndModal({ players, round, onContinue }: RoundEndModalProps) {
+export function RoundEndModal({ players, round, onContinue, onExit }: RoundEndModalProps) {
   return (
     <div className="modal-overlay">
       <div className="round-end-modal">
@@ -29,7 +30,10 @@ export function RoundEndModal({ players, round, onContinue }: RoundEndModalProps
           </tbody>
         </table>
         <p className="round-end-note">Round 2 point values are doubled!</p>
-        <button className="continue-btn" onClick={onContinue}>Continue to Round 2</button>
+        <div className="round-end-actions">
+          <button className="continue-btn" onClick={onContinue}>Continue to Round 2</button>
+          <button className="exit-btn" onClick={onExit}>Exit</button>
+        </div>
       </div>
     </div>
   );

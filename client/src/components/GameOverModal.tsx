@@ -4,9 +4,10 @@ import './GameOverModal.css';
 interface GameOverModalProps {
   players: Player[];
   onNewGame: () => void;
+  onExit: () => void;
 }
 
-export function GameOverModal({ players, onNewGame }: GameOverModalProps) {
+export function GameOverModal({ players, onNewGame, onExit }: GameOverModalProps) {
   // Sort descending by total score to find the leading player locally
   const sorted = [...players].sort((a, b) => b.totalScore - a.totalScore);
   const winner = sorted[0] || { name: 'No one', totalScore: 0 };
@@ -36,7 +37,10 @@ export function GameOverModal({ players, onNewGame }: GameOverModalProps) {
             ))}
           </tbody>
         </table>
-        <button className="new-game-btn" onClick={onNewGame}>New Game</button>
+        <div className="game-over-actions">
+          <button className="new-game-btn" onClick={onNewGame}>New Game</button>
+          <button className="exit-btn" onClick={onExit}>Exit</button>
+        </div>
       </div>
     </div>
   );
