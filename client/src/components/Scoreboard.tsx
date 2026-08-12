@@ -12,7 +12,7 @@ export function Scoreboard({ state }: ScoreboardProps) {
     <div className="scoreboard">
       <div className="scoreboard-meta">
         <span className="round-badge">Round {round}</span>
-        <span className="spins-badge">Spins remaining: {spinsRemaining}</span>
+        <span className="spins-badge">Spins remaining: {spinsRemaining} (this round)</span>
       </div>
       <div className="scoreboard-players">
         {players.map((player, i) => (

@@ -1,5 +1,5 @@
-import type { ApiCategory, ApiQuestion, BoardCell, GameState, Player } from './types';
-import { MAX_SPINS_PER_ROUND, POINT_VALUES } from './types';
+import type { ApiCategory, ApiQuestion, BoardCell, GameState, Player, SpinMode } from './types';
+import { MAX_SPINS_PER_ROUND, POINT_VALUES, resolveSpinsPerRound } from './types';
 import { buildWheelSectors } from './wheel.js';
 
 export function createPlayer(name: string): Player {
@@ -85,9 +85,11 @@ export function useFreeSpinToken(player: Player): Player {
   return { ...player, freeSpinTokens: Math.max(0, player.freeSpinTokens - 1) };
 }
 
-export function advanceToNextPlayer(state: GameState): GameState {
+export function advanceToNextPlayer(state: GameState, eventMessage?: string): GameState {
   const nextIndex = (state.currentPlayerIndex + 1) % state.players.length;
   const nextPlayer = state.players[nextIndex];
+  const turnLine = `${nextPlayer.name}, it is your turn. Please spin the wheel.`;
+  const trimmed = eventMessage?.trim();
   return {
     ...state,
     currentPlayerIndex: nextIndex,
@@ -96,7 +98,7 @@ export function advanceToNextPlayer(state: GameState): GameState {
     pickMode: undefined,
     activeCell: undefined,
     tokenPromptReason: undefined,
-    message: `${nextPlayer.name}, it is your turn. Please spin the wheel.`,
+    message: trimmed ? `${trimmed} ${turnLine}` : turnLine,
   };
 }
 
@@ -125,7 +127,7 @@ export function finalizeRound(state: GameState): GameState {
       ...state,
       players,
       round: 2,
-      spinsRemaining: MAX_SPINS_PER_ROUND,
+      spinsRemaining: state.spinsPerRound ?? MAX_SPINS_PER_ROUND,
       board: state.board.map((col) => col.map((cell) => ({ ...cell, answered: false }))),
       wheelSectors: buildWheelSectors(state.categories),
       currentPlayerIndex: 0,
@@ -160,16 +162,25 @@ export function determineWinner(players: Player[]): Player {
   return [...players].sort((a, b) => b.totalScore - a.totalScore)[0];
 }
 
-export function initGame(playerNames: string[], categories: ApiCategory[], questions: ApiQuestion[]): GameState {
+export function initGame(
+  playerNames: string[],
+  categories: ApiCategory[],
+  questions: ApiQuestion[],
+  spins?: number,
+  spinMode?: SpinMode | string,
+): GameState {
   const selectedCategories = selectRandomCategories(categories, 6);
   const board = buildBoard(selectedCategories, questions);
   const players = playerNames.map(createPlayer);
+  const resolved = resolveSpinsPerRound(spins, spinMode);
 
   return {
     players,
     currentPlayerIndex: 0,
     round: 1,
-    spinsRemaining: MAX_SPINS_PER_ROUND,
+    spinsRemaining: resolved.spinsPerRound,
+    spinsPerRound: resolved.spinsPerRound,
+    spinMode: resolved.spinMode,
     categories: selectedCategories,
     board,
     wheelSectors: buildWheelSectors(selectedCategories),

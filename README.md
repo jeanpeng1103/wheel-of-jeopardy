@@ -20,7 +20,7 @@ On first run, the server auto-seeds 8 categories with 40 sample questions.
 
 1. Enter   player names on the home screen and click **Start Game**.
 2. Six categories are randomly chosen from the question repository.
-3. Players take turns **spinning the wheel** (max **30 spins per round**).
+3. Players take turns **spinning the wheel**. Default is **30 spins per round** (official Target). Setup can shorten to 10 or 20, either **per round** or as a **total** split evenly across both rounds (practice/demo).
 4. Wheel sectors:
    - **6 category sectors** — answer a question in that category
    - **Lose Turn** — lose your turn (unless you use a Free Spin token)
@@ -106,7 +106,8 @@ wheel-of-jeopardy/
 
 ## Manual Test Checklist
 
-- [ ] Start game with 2–4 players; 6 random categories appear
+- [ ] Start game with 1–3 players; 6 random categories appear
+- [ ] Spin budget default 30/round; optional 10/20 and per-round vs total split
 - [ ] Spin wheel — all 11 sector types resolve correctly
 - [ ] Correct answer adds points; player spins again
 - [ ] Wrong answer subtracts points; turn passes (negative scores work)

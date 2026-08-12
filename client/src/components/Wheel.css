@@ -57,7 +57,6 @@
   z-index: 1;
   width: var(--wheel-size);
   height: var(--wheel-size);
-  transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .wheel.spinning {

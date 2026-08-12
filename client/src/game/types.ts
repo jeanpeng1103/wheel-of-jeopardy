@@ -1,5 +1,19 @@
 export const POINT_VALUES = [200, 400, 600, 800, 1000] as const;
 export const MAX_SPINS_PER_ROUND = 30;
+export const ALLOWED_SPIN_TOTALS = [10, 20, 30] as const;
+export type AllowedSpinTotal = (typeof ALLOWED_SPIN_TOTALS)[number];
+export type SpinMode = 'per_round' | 'total';
+
+export function resolveSpinsPerRound(
+  spins?: number,
+  spinMode?: string,
+): { spinsPerRound: number; spinMode: SpinMode } {
+  const mode: SpinMode = spinMode === 'total' ? 'total' : 'per_round';
+  const n = ALLOWED_SPIN_TOTALS.includes(spins as AllowedSpinTotal)
+    ? (spins as AllowedSpinTotal)
+    : MAX_SPINS_PER_ROUND;
+  return { spinMode: mode, spinsPerRound: mode === 'total' ? n / 2 : n };
+}
 
 export interface ApiCategory {
   id: number;
@@ -77,6 +91,8 @@ export interface GameState {
   currentPlayerIndex: number;
   round: 1 | 2;
   spinsRemaining: number;
+  spinsPerRound: number;
+  spinMode?: SpinMode;
   categories: ApiCategory[];
   board: BoardCell[][];
   wheelSectors: WheelSector[];

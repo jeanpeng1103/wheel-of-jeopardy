@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api';
+import {
+  ALLOWED_SPIN_TOTALS,
+  resolveSpinsPerRound,
+  type AllowedSpinTotal,
+  type SpinMode,
+} from '../game/types';
 import './SetupPage.css';
 
 export function SetupPage() {
@@ -8,6 +14,10 @@ export function SetupPage() {
   const [names, setNames] = useState(['Player 1']);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [spins, setSpins] = useState<AllowedSpinTotal>(30);
+  const [spinMode, setSpinMode] = useState<SpinMode>('per_round');
+
+  const preview = resolveSpinsPerRound(spins, spinMode);
 
   const updateName = (index: number, value: string) => {
     setNames((prev) => prev.map((n, i) => (i === index ? value : n)));
@@ -43,7 +53,7 @@ export function SetupPage() {
       const questions = await api.getQuestions();
       sessionStorage.setItem(
         'woj-setup',
-        JSON.stringify({ playerNames: validNames, categories, questions }),
+        JSON.stringify({ playerNames: validNames, categories, questions, spins, spinMode }),
       );
       navigate('/play');
     } catch (e) {
@@ -77,6 +87,51 @@ export function SetupPage() {
           <button onClick={removePlayer} disabled={names.length <= 1}>Remove Player</button>
           <button onClick={addPlayer} disabled={names.length >= 3}>Add Player</button>
         </div>
+
+        <fieldset className="spin-options">
+          <legend>Spins</legend>
+          <div className="spin-option-row">
+            {ALLOWED_SPIN_TOTALS.map((value) => (
+              <label key={value} className="spin-choice">
+                <input
+                  type="radio"
+                  name="spins"
+                  value={value}
+                  checked={spins === value}
+                  onChange={() => setSpins(value)}
+                />
+                {value}
+              </label>
+            ))}
+          </div>
+          <div className="spin-option-row">
+            <label className="spin-choice">
+              <input
+                type="radio"
+                name="spinMode"
+                value="per_round"
+                checked={spinMode === 'per_round'}
+                onChange={() => setSpinMode('per_round')}
+              />
+              Per round
+            </label>
+            <label className="spin-choice">
+              <input
+                type="radio"
+                name="spinMode"
+                value="total"
+                checked={spinMode === 'total'}
+                onChange={() => setSpinMode('total')}
+              />
+              Total (even split)
+            </label>
+          </div>
+          <p className="spin-preview">
+            {spinMode === 'per_round'
+              ? `${preview.spinsPerRound} spins in Round 1, ${preview.spinsPerRound} in Round 2 (points doubled in R2). Official Target default is 30 per round.`
+              : `${preview.spinsPerRound} spins in Round 1, ${preview.spinsPerRound} in Round 2 (points doubled in R2).`}
+          </p>
+        </fieldset>
 
         {error && <p className="setup-error">{error}</p>}
 

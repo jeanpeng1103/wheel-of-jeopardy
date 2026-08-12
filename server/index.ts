@@ -63,7 +63,7 @@ app.use('/uploads', express.static(UPLOAD_DIR));
 // server/index.ts -> Inside the app.post('/api/game/start') route
 
 app.post('/api/game/start', (req, res) => {
-  const { playerNames } = req.body;
+  const { playerNames, spins, spinMode } = req.body;
   const db = getDb();
 
   // 1. Fetch rows from SQLite
@@ -93,16 +93,18 @@ app.post('/api/game/start', (req, res) => {
   }));
 
   // 3. Pass complete structures to engine
-  gameState = initGame(playerNames, dbCategories, mappedQuestions as any);
+  gameState = initGame(playerNames, dbCategories, mappedQuestions as any, spins, spinMode);
   res.json(gameState);
 });
 // 2. Wheel Spin Pipeline
 app.post('/api/game/spin', (req, res) => {
   if (!gameState) return res.status(400).json({ error: 'No game active' });
+  if (gameState.spinsRemaining <= 0) {
+    res.status(409).json(gameState);
+    return;
+  }
 
-  // Calculate sector index using backend-side constraints
   const sectorIndex = pickRandomSectorIndex(gameState.wheelSectors);
-  
   gameState = spinWheel(gameState, sectorIndex);
   res.json(gameState);
 });

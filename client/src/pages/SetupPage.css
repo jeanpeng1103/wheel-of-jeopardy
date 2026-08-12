@@ -74,6 +74,44 @@
   color: #fff;
 }
 
+.spin-options {
+  border: 1px solid #2a6cb8;
+  border-radius: 8px;
+  padding: 0.85rem 1rem 1rem;
+  margin: 0 0 1.25rem;
+  text-align: left;
+}
+
+.spin-options legend {
+  color: #c9a227;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0 0.35rem;
+}
+
+.spin-option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.spin-choice {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.spin-preview {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
 .setup-error {
   color: #f87171;
   margin-bottom: 1rem;

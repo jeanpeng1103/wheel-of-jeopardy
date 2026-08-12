@@ -9,7 +9,7 @@ import { Scoreboard } from '../components/Scoreboard';
 import { TokenPrompt } from '../components/TokenPrompt';
 import { Wheel } from '../components/Wheel';
 import { useGameEngine } from '../hooks/useGameEngine';
-import type { ApiCategory, ApiQuestion } from '../game/types';
+import { resolveSpinsPerRound, type ApiCategory, type ApiQuestion, type SpinMode } from '../game/types';
 import './PlayPage.css';
 
 export function PlayPage() {
@@ -27,12 +27,16 @@ export function PlayPage() {
       navigate('/');
       return;
     }
-    const { playerNames, categories, questions } = JSON.parse(raw) as {
+    const parsed = JSON.parse(raw) as {
       playerNames: string[];
       categories: ApiCategory[];
       questions: ApiQuestion[];
+      spins?: number;
+      spinMode?: SpinMode;
     };
-    startGame(playerNames, categories, questions);
+    const { spinMode, spinsPerRound } = resolveSpinsPerRound(parsed.spins, parsed.spinMode);
+    const spins = spinMode === 'total' ? spinsPerRound * 2 : spinsPerRound;
+    startGame(parsed.playerNames, spins, spinMode);
   }, [startGame, navigate]);
 
   if (!state) {
@@ -87,11 +91,20 @@ export function PlayPage() {
       )}
 
       {state.phase === 'round_end' && (
-        <RoundEndModal players={state.players} round={state.round} onContinue={continueRound} />
+        <RoundEndModal
+          players={state.players}
+          round={state.round}
+          onContinue={continueRound}
+          onExit={() => navigate('/')}
+        />
       )}
 
       {state.phase === 'game_over' && (
-        <GameOverModal players={state.players} onNewGame={() => navigate('/')} />
+        <GameOverModal
+          players={state.players}
+          onNewGame={() => navigate('/')}
+          onExit={() => navigate('/')}
+        />
       )}
     </div>
   );

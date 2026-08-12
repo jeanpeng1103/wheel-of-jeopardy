@@ -1,17 +1,16 @@
 import { useCallback, useState } from 'react';
-import type { ApiCategory, ApiQuestion, GameState } from '../game/types';
+import type { GameState, SpinMode } from '../game/types';
 
 export function useGameEngine() {
   const [state, setState] = useState<GameState | null>(null);
 
-  // 1. Initializer: Setup game room context on the backend
   const startGame = useCallback(
-    async (playerNames: string[], _categories?: ApiCategory[], _questions?: ApiQuestion[]) => {
+    async (playerNames: string[], spins?: number, spinMode?: SpinMode) => {
       try {
         const res = await fetch('/api/game/start', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ playerNames }),
+          body: JSON.stringify({ playerNames, spins, spinMode }),
         });
         if (!res.ok) throw new Error('Failed to start game session');
         const data = await res.json();
@@ -23,42 +22,37 @@ export function useGameEngine() {
     []
   );
 
-  // 2. Action: Spin Wheel (with frontend CSS rotation delay match)
-// client/src/hooks/useGameEngine.ts
+  const spin = useCallback(async () => {
+    if (!state || state.phase !== 'ready_to_spin' || state.spinsRemaining <= 0) return;
 
-const spin = useCallback(async () => {
-  if (!state || state.phase !== 'ready_to_spin') return;
+    try {
+      const res = await fetch('/api/game/spin', { method: 'POST' });
+      if (!res.ok) throw new Error('Spin action rejected by server');
+      const incomingServerState = await res.json();
 
-  // 1. Instantly trigger the visual CSS wheel spinning class animation locally
-  setState((prev) => (prev ? { ...prev, phase: 'spinning' } : null));
+      // Apply remaining immediately so the last-spin badge goes 1 → 0 during the animation.
+      // Delay full phase (pick_question / round_end) until the wheel lands.
+      setState((prev) =>
+        prev
+          ? {
+              ...prev,
+              phase: 'spinning',
+              lastSpinIndex: incomingServerState.lastSpinIndex,
+              spinsRemaining: incomingServerState.spinsRemaining,
+              round: incomingServerState.round,
+            }
+          : null,
+      );
 
-  try {
-    // 2. Fetch the target landing sector from the server right away
-    const res = await fetch('/api/game/spin', { method: 'POST' });
-    if (!res.ok) throw new Error('Spin action rejected by server');
-    const incomingServerState = await res.json();
-
-    // 3. Keep the visual spinning animation active on screen until it finishes rotating.
-    // We update ONLY the target index immediately so the wheel knows which angle to slow down on,
-    // but we wait 2200ms before committing the rest of the game rule changes.
-    setState((prev) => prev ? { 
-      ...prev, 
-      phase: 'spinning',
-      lastSpinIndex: incomingServerState.lastSpinIndex 
-    } : null);
-
-    // 4. Wait exactly 3.2 seconds for the CSS animation transition timeline to finalize
-    // (must match the `.wheel.spinning` transition duration in Wheel.css)
-    setTimeout(() => {
-      setState(incomingServerState);
-    }, 3200);
-
-  } catch (err) {
-    console.error('[FRONTEND ERROR] Spin loop failed:', err);
-    // Rollback to prevent game lock up if network drops
-    setState((prev) => (prev ? { ...prev, phase: 'ready_to_spin' } : null));
-  }
-}, [state]);
+      // Match `.wheel.spinning` transition duration in Wheel.css (3.2s).
+      setTimeout(() => {
+        setState(incomingServerState);
+      }, 3200);
+    } catch (err) {
+      console.error('[FRONTEND ERROR] Spin loop failed:', err);
+      setState((prev) => (prev ? { ...prev, phase: 'ready_to_spin' } : null));
+    }
+  }, [state]);
 
   // 3. Action: Select Category Index (Player's / Opponent's Choice)
   const pickCategory = useCallback(async (categoryIndex: number) => {
