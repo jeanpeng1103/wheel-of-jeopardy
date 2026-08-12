@@ -229,8 +229,8 @@
         "option_c": "6",
         "correct_option": 1,
         "point_value": 200,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500547573-262686613.jpeg"
       },
       {
         "prompt": "Which country won the 2018 FIFA World Cup?",
@@ -249,8 +249,8 @@
         "option_c": "Zero",
         "correct_option": 1,
         "point_value": 600,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500581493-508096648.jpeg"
       },
       {
         "prompt": "The Olympics are held every how many years?",
@@ -259,8 +259,8 @@
         "option_c": "4",
         "correct_option": 2,
         "point_value": 800,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500632385-829663406.jpeg"
       },
       {
         "prompt": "Which sport uses a puck?",
@@ -284,8 +284,8 @@
         "option_c": "Star Wars",
         "correct_option": 1,
         "point_value": 200,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500365984-981346201.jpeg"
       },
       {
         "prompt": "Who is known as the \"King of Pop\"?",
@@ -304,8 +304,8 @@
         "option_c": "Disney+",
         "correct_option": 1,
         "point_value": 600,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500402876-110729363.jpg"
       },
       {
         "prompt": "Which band sang \"Bohemian Rhapsody\"?",
@@ -324,8 +324,8 @@
         "option_c": "2009",
         "correct_option": 1,
         "point_value": 1000,
-        "media_type": null,
-        "media_url": null
+        "media_type": "image",
+        "media_url": "/uploads/1786500454247-357847421.jpeg"
       }
     ]
   },
